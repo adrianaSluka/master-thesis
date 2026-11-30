@@ -39,28 +39,9 @@ Real world dataset consists of 449 images which are screenshots from the open so
 
 Datasets can be found on HuggingFace: [purely data](https://huggingface.co/datasets/AdrianaSl/skywalker-drone-bop) and [data along with best weights for detector and pose estimation models](https://huggingface.co/datasets/AdrianaSl/skywalker-drone-full) (on demand)
 
-## Installation
-
-​```bash
-git clone https://github.com/username/uav-pose-estimation.git
-cd uav-pose-estimation
-pip install -r requirements.txt
-​```
-
-## Usage
+## Installation & Usage (WIP)
 Both data generation and model training was run on NVIDIA RTX 5090 GPU (128 GB VRAM, CUDA 13.0) with Ubuntu 22.04 - for data generation one GPU core was used, YOLOv11 and HCCEPose were trainied on 4 GPU cores.
 
-​```bash
-#Training
-pip install -r requirements.txt
-python train.py --config configs/default.yaml
-#TBC
-
-#Inference
-pip install -r requirements-inference.txt
-python predict.py --image path/to/image.jpg --weights checkpoints/best.pth
-#TBC
-​```
 
 ## Project Structure
 
