@@ -21,8 +21,7 @@ The main benchmark for RGB-only rigid-body pose estimation, [BOP: Benchamark for
 ## Approach
 
 The project consists of next parts:
-1. Synthetic data generation pipeline with various randomization techniques (position, light, color, background) using NVIDIA's Isaac Sim
-   ![data_gen_pipeline](assets/data_gen_pipeline.png)
+1. Synthetic data generation pipeline with various randomization techniques using NVIDIA's Isaac Sim
 3. Camera intrinsics estimation using COLMAP's Structure-from-Motion
 4. Real-world dataset preparation
 5. Manual labeling of real data using custom Python script based on PnP solver in Blender
@@ -33,7 +32,12 @@ The project consists of next parts:
 
 ## Dataset
 
-Description of the data, how it was collected or generated, and where to get it.
+Dataset consists of two parts: synthetic and real. Resulting synthetic dataset consist of 44,000 images, 2,000 of which are used as hard negatives to train detector correctly. During generation part aggressive appearance randomizations were applied (position, light, color, background) to make the model robust to these factors during sim-to-real transfer. The pipeline for data generation is illustrated below:
+![data_gen_pipeline](assets/data_gen_pipeline.png)
+
+Real world dataset consists of 449 images which are screenshots from the open source videos and is used only as a test set. Each image was manually annotated with a custom add-on in Blender using EPnP solver with at least 4 keypoints. 
+
+Datasets can be found on HuggingFace: [pure data](https://huggingface.co/datasets/AdrianaSl/skywalker-drone-bop) and [data along with best weights for detector and pose estimation models](https://huggingface.co/datasets/AdrianaSl/skywalker-drone-full) (on demand)
 
 ## Installation
 
