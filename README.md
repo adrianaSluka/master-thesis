@@ -51,15 +51,15 @@ pip install -r requirements.txt
 Both data generation and model training was run on NVIDIA RTX 5090 GPU (128 GB VRAM, CUDA 13.0) with Ubuntu 22.04 - for data generation one GPU core was used, YOLOv11 and HCCEPose were trainied on 4 GPU cores.
 
 ​```bash
-# Training
+#Training
 pip install -r requirements.txt
 python train.py --config configs/default.yaml
-# TBC
+#TBC
 
-# Inference
+#Inference
 pip install -r requirements-inference.txt
 python predict.py --image path/to/image.jpg --weights checkpoints/best.pth
-# TBC
+#TBC
 ​```
 
 ## Project Structure
